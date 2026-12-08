@@ -1,0 +1,598 @@
+/* Reza Zarlons - CS 111 Project 4: Flip Tracker styles */
+
+/* ---------- Colors and shared values ---------- */
+:root {
+    --bg: #f3f4f8;
+    --surface: #ffffff;
+    --text: #1c2233;
+    --muted: #6b7280;
+    --border: #e1e4ec;
+    --primary: #2846c4;
+    --primary-dark: #1d3496;
+    --accent: #ffcb05;
+    --green: #12864a;
+    --red: #c4302b;
+    --radius: 10px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+h1, h2, h3 {
+    margin: 0;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+/* ---------- Header ---------- */
+.site-header {
+    background-color: var(--primary);
+    color: #ffffff;
+    border-bottom: 5px solid var(--accent);
+}
+
+.header-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background-color: var(--accent);
+    color: var(--primary-dark);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.brand h1 {
+    font-size: 1.6rem;
+}
+
+.tagline {
+    margin: 0;
+    font-size: 0.9rem;
+    opacity: 0.85;
+}
+
+.summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.stat {
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: var(--radius);
+    padding: 8px 14px;
+    min-width: 120px;
+    text-align: center;
+}
+
+.stat-label {
+    display: block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.85;
+}
+
+.stat-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+/* ---------- Main layout and panels ---------- */
+main {
+    max-width: 1000px;
+    margin: 24px auto;
+    padding: 0 16px;
+}
+
+.panel {
+    background-color: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.panel h2 {
+    font-size: 1.1rem;
+    margin-bottom: 12px;
+}
+
+.panel h3 {
+    font-size: 1rem;
+    margin: 20px 0 10px;
+}
+
+/* ---------- Form fields ---------- */
+#add-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: flex-end;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 130px;
+}
+
+.field-wide {
+    flex: 2 1 200px;
+}
+
+.field label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-bottom: 4px;
+}
+
+input,
+select {
+    font: inherit;
+    font-size: 0.95rem;
+    padding: 8px 10px;
+    border: 1px solid #c9cedb;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: var(--text);
+}
+
+input:focus,
+select:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+.form-buttons {
+    display: flex;
+    gap: 8px;
+}
+
+.form-message {
+    min-height: 1.5em;
+    margin: 10px 0 0;
+    font-size: 0.9rem;
+}
+
+.form-message.error {
+    color: var(--red);
+}
+
+.form-message.success {
+    color: var(--green);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid var(--primary);
+    cursor: pointer;
+}
+
+.btn-primary {
+    background-color: var(--primary);
+    color: #ffffff;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-dark);
+}
+
+.btn-ghost {
+    background-color: #ffffff;
+    color: var(--primary);
+}
+
+.btn-ghost:hover {
+    background-color: #eef1fc;
+}
+
+.btn-small {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+}
+
+.icon-btn {
+    font: inherit;
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    width: 30px;
+    height: 30px;
+    cursor: pointer;
+    color: var(--muted);
+}
+
+.icon-btn:hover {
+    color: var(--red);
+    border-color: var(--red);
+}
+
+.link-btn {
+    font: inherit;
+    font-size: 0.85rem;
+    background: none;
+    border: none;
+    color: var(--primary);
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.link-btn.danger {
+    color: var(--red);
+}
+
+/* ---------- Tabs ---------- */
+.tabs {
+    display: flex;
+    gap: 6px;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: -1px;
+}
+
+.tab {
+    font: inherit;
+    font-size: 0.95rem;
+    padding: 10px 18px;
+    border: 1px solid var(--border);
+    border-bottom: none;
+    border-radius: var(--radius) var(--radius) 0 0;
+    background-color: #e8eaf1;
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.tab.active {
+    background-color: var(--surface);
+    color: var(--text);
+    font-weight: 700;
+    border-top: 3px solid var(--accent);
+}
+
+.tabs + .panel {
+    border-top-left-radius: 0;
+}
+
+/* ---------- Toolbar (search + sort) ---------- */
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+#search-input {
+    flex: 1 1 220px;
+}
+
+.sort-label {
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin: 10px 0;
+}
+
+/* ---------- Table ---------- */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+}
+
+th {
+    text-align: left;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    background-color: #f6f7fb;
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+td {
+    padding: 10px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.card-row {
+    cursor: pointer;
+}
+
+.card-row:hover,
+.card-row.expanded {
+    background-color: #f5f7fd;
+}
+
+.card-row:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: -2px;
+}
+
+.card-name {
+    font-weight: 700;
+}
+
+.card-set {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background-color: #eef1fc;
+    color: var(--primary-dark);
+}
+
+.badge.graded {
+    background-color: #fff4c2;
+    color: #6b5200;
+}
+
+.actions {
+    white-space: nowrap;
+    text-align: right;
+}
+
+.actions .btn,
+.actions .icon-btn {
+    margin-left: 6px;
+}
+
+.detail-row td {
+    background-color: #f5f7fd;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.detail-row strong {
+    color: var(--text);
+}
+
+.detail-item {
+    display: inline-block;
+    margin-right: 24px;
+}
+
+.positive {
+    color: var(--green);
+    font-weight: 700;
+}
+
+.negative {
+    color: var(--red);
+    font-weight: 700;
+}
+
+.empty-message {
+    text-align: center;
+    color: var(--muted);
+    padding: 24px 0;
+    margin: 0;
+}
+
+/* ---------- Stats tab ---------- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+}
+
+.stat-box {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 14px;
+    text-align: center;
+}
+
+.stat-box .stat-label {
+    color: var(--muted);
+    opacity: 1;
+}
+
+.stat-big {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+.stat-note {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.chart {
+    display: flex;
+    gap: 14px;
+    align-items: flex-end;
+    height: 220px;
+    padding: 10px 10px 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.bar-col {
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.bar-value {
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.bar {
+    width: 100%;
+    max-width: 70px;
+    background-color: var(--primary);
+    border-radius: 6px 6px 0 0;
+    min-height: 2px;
+}
+
+.bar.negative-bar {
+    background-color: var(--red);
+}
+
+.bar-label {
+    font-size: 0.8rem;
+    color: var(--muted);
+    padding: 6px 0;
+}
+
+.chart-empty {
+    margin: auto;
+    color: var(--muted);
+}
+
+/* ---------- "Mark Sold" popup ---------- */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(20, 24, 40, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    z-index: 10;
+}
+
+.modal {
+    background-color: var(--surface);
+    border-radius: var(--radius);
+    padding: 20px;
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.modal .field {
+    flex: none;
+}
+
+.profit-preview {
+    border: 1px dashed #c9cedb;
+    border-radius: 6px;
+    padding: 10px;
+    font-size: 0.9rem;
+}
+
+.modal .form-message {
+    margin: 0;
+}
+
+.modal-buttons {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+    max-width: 1000px;
+    margin: 0 auto 32px;
+    padding: 0 16px;
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--muted);
+}
+
+.site-footer p {
+    margin: 6px 0;
+}
+
+.footer-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+}
+
+/* ---------- Small screens (phones) ---------- */
+@media (max-width: 600px) {
+    .header-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .stat {
+        min-width: 0;
+        flex: 1;
+    }
+
+    .summary {
+        width: 100%;
+    }
+
+    .tab {
+        padding: 8px 12px;
+        font-size: 0.85rem;
+    }
+}

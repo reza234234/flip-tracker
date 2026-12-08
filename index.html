@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<!-- Reza Zarlons - CS 111 Project 4: Flip Tracker -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flip Tracker</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ========== HEADER: app name + summary totals ========== -->
+    <header class="site-header">
+        <div class="header-inner">
+            <div class="brand">
+                <span class="logo" aria-hidden="true">FT</span>
+                <div>
+                    <h1>Flip Tracker</h1>
+                    <p class="tagline">Track your Pokémon card buys, sales, and profit</p>
+                </div>
+            </div>
+
+            <!-- These numbers are filled in by JavaScript -->
+            <div class="summary">
+                <div class="stat">
+                    <span class="stat-label">Total spent</span>
+                    <span class="stat-value" id="total-spent">$0.00</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Total sold</span>
+                    <span class="stat-value" id="total-sold">$0.00</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Profit</span>
+                    <span class="stat-value" id="total-profit">$0.00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ========== ADD A CARD FORM ========== -->
+        <section class="panel">
+            <h2>Add a card</h2>
+            <form id="add-form" novalidate>
+                <div class="field field-wide">
+                    <label for="card-name">Card name</label>
+                    <input type="text" id="card-name" placeholder="e.g. Charizard ex">
+                </div>
+
+                <div class="field">
+                    <label for="card-set">Set</label>
+                    <input type="text" id="card-set" placeholder="e.g. 151">
+                </div>
+
+                <div class="field">
+                    <label for="card-condition">Condition</label>
+                    <select id="card-condition">
+                        <option value="Raw">Raw</option>
+                        <option value="PSA 7">PSA 7</option>
+                        <option value="PSA 8">PSA 8</option>
+                        <option value="PSA 9">PSA 9</option>
+                        <option value="PSA 10">PSA 10</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label for="buy-price">Buy price ($)</label>
+                    <input type="number" id="buy-price" min="0" step="0.01" placeholder="0.00">
+                </div>
+
+                <div class="field">
+                    <label for="buy-date">Date bought</label>
+                    <input type="date" id="buy-date">
+                </div>
+
+                <div class="form-buttons">
+                    <button type="submit" class="btn btn-primary">+ Add Card</button>
+                    <button type="button" class="btn btn-ghost" id="clear-form">Clear</button>
+                </div>
+            </form>
+            <p class="form-message" id="form-message" aria-live="polite"></p>
+        </section>
+
+        <!-- ========== TABS ========== -->
+        <nav class="tabs" aria-label="Views">
+            <button class="tab active" data-tab="inventory">Inventory (<span id="inventory-count">0</span>)</button>
+            <button class="tab" data-tab="sold">Sold (<span id="sold-count">0</span>)</button>
+            <button class="tab" data-tab="stats">Stats</button>
+        </nav>
+
+        <!-- ========== INVENTORY / SOLD LIST ========== -->
+        <section class="panel" id="list-panel">
+            <div class="toolbar">
+                <input type="search" id="search-input" placeholder="Search by card or set...">
+                <label for="sort-select" class="sort-label">Sort by</label>
+                <select id="sort-select">
+                    <option value="newest">Newest first</option>
+                    <option value="oldest">Oldest first</option>
+                    <option value="price-high">Price: high to low</option>
+                    <option value="price-low">Price: low to high</option>
+                    <option value="name">Name: A to Z</option>
+                </select>
+            </div>
+
+            <p class="hint">Tip: click a row to see more details.</p>
+
+            <div class="table-wrap">
+                <table id="card-table">
+                    <thead id="table-head"></thead>
+                    <tbody id="table-body"></tbody>
+                </table>
+            </div>
+            <p class="empty-message" id="empty-message" hidden></p>
+        </section>
+
+        <!-- ========== STATS ========== -->
+        <section class="panel" id="stats-panel" hidden>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-label">Cards sold</span>
+                    <span class="stat-big" id="stat-sold-count">0</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Average profit</span>
+                    <span class="stat-big" id="stat-avg-profit">$0.00</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Best flip</span>
+                    <span class="stat-big" id="stat-best-flip">—</span>
+                    <span class="stat-note" id="stat-best-name"></span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">Money in inventory</span>
+                    <span class="stat-big" id="stat-inventory-value">$0.00</span>
+                </div>
+            </div>
+
+            <h3>Profit by condition</h3>
+            <div class="chart" id="profit-chart"></div>
+        </section>
+
+    </main>
+
+    <!-- ========== "MARK SOLD" POPUP ========== -->
+    <div class="modal-backdrop" id="sell-modal" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+            <div class="modal-header">
+                <h3 id="modal-title">Mark as sold</h3>
+                <button type="button" class="icon-btn" id="modal-close" aria-label="Close">✕</button>
+            </div>
+
+            <div class="field">
+                <label for="sale-price">Sale price ($)</label>
+                <input type="number" id="sale-price" min="0" step="0.01" placeholder="0.00">
+            </div>
+
+            <div class="field">
+                <label for="sale-platform">Sold on</label>
+                <select id="sale-platform">
+                    <option value="eBay">eBay</option>
+                    <option value="TCGplayer">TCGplayer</option>
+                    <option value="Facebook Marketplace">Facebook Marketplace</option>
+                    <option value="Card show">Card show</option>
+                    <option value="In person">In person</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="sale-fees">Fees ($)</label>
+                <input type="number" id="sale-fees" min="0" step="0.01" placeholder="0.00">
+            </div>
+
+            <div class="profit-preview">
+                Profit preview: <strong id="profit-preview">$0.00</strong>
+                <span class="muted">(updates as you type)</span>
+            </div>
+            <p class="form-message error" id="sale-message" aria-live="polite"></p>
+
+            <div class="modal-buttons">
+                <button type="button" class="btn btn-ghost" id="cancel-sale">Cancel</button>
+                <button type="button" class="btn btn-primary" id="confirm-sale">Confirm Sale</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer">
+        <p>Your cards are saved in this browser, so they're still here when you come back.</p>
+        <div class="footer-buttons">
+            <button type="button" class="link-btn" id="load-samples">Load sample cards</button>
+            <button type="button" class="link-btn danger" id="clear-all">Clear all cards</button>
+        </div>
+        <p class="muted">© 2026 Reza Zarlons · CS 111 Project 4</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
